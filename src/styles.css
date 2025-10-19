@@ -1,0 +1,158 @@
+/* Reset + mobile-first sizing */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+:root {
+  --pink: #ff4d6d;
+  --pink-2: #ff758f;
+  --glass: rgba(255, 255, 255, 0.15);
+  --white: #fff;
+}
+
+.page { position: relative; min-height: 100%; overflow: hidden; }
+
+/* Background image */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: #111 center/cover no-repeat url('/background.jpg');
+  filter: brightness(0.7);
+  transform: scale(1.02);
+  z-index: 0;
+}
+
+/* Floating hearts animation layer */
+.hearts-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.heart {
+  position: absolute;
+  bottom: -40px; /* start below screen */
+  color: var(--pink);
+  text-shadow: 0 0 10px rgba(255, 77, 109, 0.6);
+  animation: floatUp linear forwards;
+}
+.heart::before { content: '❤'; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(-120vh) translateX(calc(-20px + 40px * var(--rand, 0))) rotate(20deg); opacity: 0; }
+}
+
+/* Center content */
+.content {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 2; /* above bg + hearts */
+}
+
+/* Frosted glass card */
+.card {
+  width: 100%;
+  max-width: 520px;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.10));
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 22px 22px 18px;
+  color: var(--white);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  text-align: center;
+}
+
+/* Text */
+.title {
+  margin: 6px 0 4px;
+  font-size: clamp(28px, 7vw, 42px);
+  line-height: 1.1;
+}
+.subtitle {
+  margin: 0 0 14px;
+  opacity: 0.9;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-2));
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.2s ease;
+}
+.btn:active { transform: translateY(1px) scale(0.995); }
+.btn:hover { filter: brightness(1.05); }
+
+/* ===== Video: portrait phone-style frame ===== */
+.video-wrap { position: relative; width: 100%; margin: 0 auto; }
+
+/* Slim bezel “phone” look */
+.phone-frame {
+  border-radius: 28px;
+  padding: 10px; /* bezel thickness */
+  background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+}
+
+/* Portrait first (9:16) */
+.phone-frame.portrait {
+  max-width: min(360px, 88vw);
+  aspect-ratio: 9 / 16;     /* tall screen shape */
+}
+
+/* Landscape fallback if your clip is horizontal */
+.phone-frame.landscape {
+  max-width: min(520px, 94vw);
+  aspect-ratio: 16 / 9;
+}
+
+/* The actual video fills the inner screen without overflow */
+.phone-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;       /* override any previous aspect-ratio */
+  border-radius: 20px;      /* inner screen rounding */
+  background: #000;
+  object-fit: cover;        /* edge-to-edge in the frame; use 'contain' to letterbox */
+  max-height: 80vh;         /* never taller than viewport */
+}
+
+/* Unmute overlay + utilities */
+.video-box { position: relative; }
+.unmute {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.unmute:active { transform: translateY(1px); }
+
+/* Footer */
+.footer-note { margin: 14px 0 0; font-size: 12px; opacity: 0.8; }
+
+/* Larger screens tweaks */
+@media (min-width: 768px) {
+  .card { padding: 28px 28px 22px; }
+  .phone-frame.portrait { max-width: 420px; }
+}
